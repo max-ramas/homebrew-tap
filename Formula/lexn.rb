@@ -11,7 +11,7 @@ class Lexn < Formula
     end
     on_intel do
       odie "lexn macOS Intel bottles are not in the tap yet. " \
-           "Use a GitHub Release asset or: cargo install lexn --locked"
+           "Use a GitHub Release asset or: cargo install lexicon-neo --locked"
     end
   end
 
