@@ -79,6 +79,17 @@ jobs:
           LINUX_X86_64=$(grep -iE 'linux' assets.txt | grep -iE 'x86_64|amd64' | grep -iE '\.(tar\.gz|tgz)$' || true)
           LINUX_ARM64=$(grep -iE 'linux' assets.txt | grep -iE 'arm64|aarch64' | grep -iE '\.(tar\.gz|tgz)$' || true)
 
+          # A release may carry a second, static build for Linux (lexn ships
+          # lexnm_*-musl). Formulas install the regular one: drop musl files
+          # only when something else matches too.
+          prefer_non_musl() {
+            local rest
+            rest=$(grep -iv 'musl' <<<"$1" || true)
+            if [ -n "$rest" ]; then echo "$rest"; else echo "$1"; fi
+          }
+          LINUX_X86_64=$(prefer_non_musl "$LINUX_X86_64")
+          LINUX_ARM64=$(prefer_non_musl "$LINUX_ARM64")
+
           for pair in "darwin_arm64:$DARWIN_ARM64" "linux_x86_64:$LINUX_X86_64" "linux_arm64:$LINUX_ARM64"; do
             key="${pair%%:*}"; val="${pair#*:}"
             if [ -z "$val" ] || [ "$(echo "$val" | wc -l)" -ne 1 ]; then
