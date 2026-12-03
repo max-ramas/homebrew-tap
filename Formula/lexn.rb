@@ -7,7 +7,7 @@ class Lexn < Formula
   on_macos do
     on_arm do
       url "https://github.com/max-ramas/lexicon-neo/releases/download/v0.4.1/lexn_0.4.1_aarch64-apple-darwin.tar.gz"
-      sha256 "fca3f29b056d9b84a6b8516f7b30f9ffa9de8f76d0a1251591f77e5a51ecbd64"
+      sha256 "69a71be5abf357d850292863b2900a526fbcf3b5a4843a3a9259df52daf8f71d"
     end
     on_intel do
       odie "lexn macOS Intel bottles are not in the tap yet. " \
@@ -18,11 +18,11 @@ class Lexn < Formula
   on_linux do
     on_intel do
       url "https://github.com/max-ramas/lexicon-neo/releases/download/v0.4.1/lexn_0.4.1_x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "80c3ea428fed0d40e3eeab13a56e52f03216c952c15c2a85c544f7f95c4252de"
+      sha256 "b19e8960523b4ee611c2f818c4c58936c79b15af6bbb104683d953e1c8feef7a"
     end
     on_arm do
       url "https://github.com/max-ramas/lexicon-neo/releases/download/v0.4.1/lexn_0.4.1_aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "191dce7fc417c89a72557ba8dcede9601f3fc25139235489e8d36eb64118acc1"
+      sha256 "f1f0bf28a6f9f306d7441482f575823b53a6041295c1f9f1cc55cfeb2d00c527"
     end
   end
 
