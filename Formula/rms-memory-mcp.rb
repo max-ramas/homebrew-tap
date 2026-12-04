@@ -1,13 +1,13 @@
 class RmsMemoryMcp < Formula
   desc "Persistent local-first memory MCP server for AI coding agents"
   homepage "https://github.com/max-ramas/rms-memory-mcp"
-  version "1.5.1" # auto-updated by update-formula.yml — do not hand-edit
+  version "1.5.2" # auto-updated by update-formula.yml — do not hand-edit
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/max-ramas/rms-memory-mcp/releases/download/v1.5.1/rms_memory_mcp_1.5.1_aarch64-apple-darwin.tar.gz"
-      sha256 "49883fb4f928f804945289f91f3b706e7c119a278f7c526a13e65c73f6b99baf"
+      url "https://github.com/max-ramas/rms-memory-mcp/releases/download/v1.5.2/rms_memory_mcp_1.5.2_aarch64-apple-darwin.tar.gz"
+      sha256 "dbfcf96a2e25bac4d74d1247b9e19d5bfa5ed8c440e6fcc67fdbf85ca608c988"
     end
     on_intel do
       odie "rms-memory-mcp dropped macOS Intel (x86_64) builds as of v1.0.1. " \
@@ -17,12 +17,12 @@ class RmsMemoryMcp < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/max-ramas/rms-memory-mcp/releases/download/v1.5.1/rms_memory_mcp_1.5.1_x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "1d329f49cb2d2921ab602513fc6c4271964861f436660b89920db800bd108b90"
+      url "https://github.com/max-ramas/rms-memory-mcp/releases/download/v1.5.2/rms_memory_mcp_1.5.2_x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "437352177240a017e9570cce582c9b077ba8e0428fd838db7c1864eb4a9bed37"
     end
     on_arm do
-      url "https://github.com/max-ramas/rms-memory-mcp/releases/download/v1.5.1/rms_memory_mcp_1.5.1_aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "55a04af12f6ff2cbc3b74cfa80844d07de5d6afb56936cf60dbd19558ddd37a4"
+      url "https://github.com/max-ramas/rms-memory-mcp/releases/download/v1.5.2/rms_memory_mcp_1.5.2_aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "ab7fa804a160e69a3838e0df6c391ebe0ec792934f6bf0c371b52f68bd4ca52e"
     end
   end
 
