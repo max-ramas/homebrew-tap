@@ -1,13 +1,13 @@
 class Lexn < Formula
   desc "Lexicon Neo — classic Lexicon/FAR TUI editor"
   homepage "https://github.com/max-ramas/lexicon-neo"
-  version "0.4.1" # auto-updated by update-formula.yml — do not hand-edit
+  version "0.4.2" # auto-updated by update-formula.yml — do not hand-edit
   license "AGPL-3.0-only"
 
   on_macos do
     on_arm do
-      url "https://github.com/max-ramas/lexicon-neo/releases/download/v0.4.1/lexn_0.4.1_aarch64-apple-darwin.tar.gz"
-      sha256 "69a71be5abf357d850292863b2900a526fbcf3b5a4843a3a9259df52daf8f71d"
+      url "https://github.com/max-ramas/lexicon-neo/releases/download/v0.4.2/lexn_0.4.2_aarch64-apple-darwin.tar.gz"
+      sha256 "a2c2ae01f79bf284335eacfb41d455d126333812c3187c753b25cec1723420cb"
     end
     on_intel do
       odie "lexn macOS Intel bottles are not in the tap yet. " \
@@ -17,12 +17,12 @@ class Lexn < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/max-ramas/lexicon-neo/releases/download/v0.4.1/lexn_0.4.1_x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "b19e8960523b4ee611c2f818c4c58936c79b15af6bbb104683d953e1c8feef7a"
+      url "https://github.com/max-ramas/lexicon-neo/releases/download/v0.4.2/lexn_0.4.2_x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "f12c4648eb7a4a230ff2211e0d096e6c21192e4dd71e0e0a85692dc235de8789"
     end
     on_arm do
-      url "https://github.com/max-ramas/lexicon-neo/releases/download/v0.4.1/lexn_0.4.1_aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "f1f0bf28a6f9f306d7441482f575823b53a6041295c1f9f1cc55cfeb2d00c527"
+      url "https://github.com/max-ramas/lexicon-neo/releases/download/v0.4.2/lexn_0.4.2_aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "cfeb06691e712bcc2e0c0b19a0be6ff54f573b94376e42410c90437c23bf5229"
     end
   end
 
