@@ -36,6 +36,14 @@ def main() -> None:
     text = replace_block(text, r"on_linux do", r"on_arm do",
                           os.environ["LINUX_ARM64_URL"], os.environ["LINUX_ARM64_SHA"])
 
+    # Linux-only formulas keep the x86_64 build as a top-level url (2 spaces).
+    text = re.sub(
+        r'(?m)^(  url ")[^"]*("\n  sha256 ")[^"]*(")',
+        lambda m: m.group(1) + os.environ["LINUX_X86_64_URL"] + m.group(2)
+        + os.environ["LINUX_X86_64_SHA"] + m.group(3),
+        text,
+    )
+
     open(path, "w").write(text)
     print(text)
 

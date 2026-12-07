@@ -70,10 +70,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ steps.in.outputs.repo }}
           TAG: ${{ steps.in.outputs.tag }}
+          FORMULA: ${{ steps.in.outputs.formula }}
         run: |
           set -euo pipefail
           gh release view "$TAG" --repo "$REPO" --json assets -q '.assets[].name' > assets.txt
           echo "---- assets in $REPO@$TAG ----"; cat assets.txt
+
+          # One release may carry several products (lexn and lexnm). If any
+          # asset is named after the formula, look only at those.
+          if grep -q "^${FORMULA}_" assets.txt; then
+            grep "^${FORMULA}_" assets.txt > own.txt
+            mv own.txt assets.txt
+          fi
 
           DARWIN_ARM64=$(grep -iE 'darwin|macos' assets.txt | grep -iE 'arm64|aarch64' | grep -iE '\.(tar\.gz|tgz|zip)$' || true)
           LINUX_X86_64=$(grep -iE 'linux' assets.txt | grep -iE 'x86_64|amd64' | grep -iE '\.(tar\.gz|tgz)$' || true)
@@ -92,6 +100,10 @@ jobs:
 
           for pair in "darwin_arm64:$DARWIN_ARM64" "linux_x86_64:$LINUX_X86_64" "linux_arm64:$LINUX_ARM64"; do
             key="${pair%%:*}"; val="${pair#*:}"
+            # A formula without a macOS block needs no macOS asset.
+            if [ "$key" = darwin_arm64 ] && ! grep -q 'on_macos do' "Formula/${FORMULA}.rb"; then
+              continue
+            fi
             if [ -z "$val" ] || [ "$(echo "$val" | wc -l)" -ne 1 ]; then
               echo "::error::Could not uniquely identify the $key asset for $REPO@$TAG. Candidates:"
               echo "$val"
@@ -115,13 +127,15 @@ jobs:
         run: |
           set -euo pipefail
           BASE="https://github.com/$REPO/releases/download/$TAG"
-          curl -fsSL -o darwin.tar.gz "$BASE/$DARWIN_NAME"
           curl -fsSL -o linux-x86_64.tar.gz "$BASE/$LINUX_X86_64_NAME"
           curl -fsSL -o linux-arm64.tar.gz "$BASE/$LINUX_ARM64_NAME"
-          echo "darwin_url=$BASE/$DARWIN_NAME" >> "$GITHUB_OUTPUT"
           echo "linux_x86_64_url=$BASE/$LINUX_X86_64_NAME" >> "$GITHUB_OUTPUT"
           echo "linux_arm64_url=$BASE/$LINUX_ARM64_NAME" >> "$GITHUB_OUTPUT"
-          echo "darwin_sha256=$(sha256sum darwin.tar.gz | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          if [ -n "$DARWIN_NAME" ]; then
+            curl -fsSL -o darwin.tar.gz "$BASE/$DARWIN_NAME"
+            echo "darwin_url=$BASE/$DARWIN_NAME" >> "$GITHUB_OUTPUT"
+            echo "darwin_sha256=$(sha256sum darwin.tar.gz | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          fi
           echo "linux_x86_64_sha256=$(sha256sum linux-x86_64.tar.gz | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           echo "linux_arm64_sha256=$(sha256sum linux-arm64.tar.gz | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
 
@@ -160,7 +174,13 @@ jobs:
             exit 0
           fi
           git commit -m "${FORMULA} ${VERSION}"
-          git push
+          # Two formulas can be updated at once (lexn and lexnm).
+          for attempt in 1 2 3 4 5; do
+            git push && exit 0
+            git pull --rebase
+          done
+          echo "::error::Could not push after $attempt attempts"
+          exit 1
 
 # ---------------------------------------------------------------------------
 # ONE-TIME per product repo, add to the end of its release.yml:
